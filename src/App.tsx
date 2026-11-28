@@ -110,7 +110,7 @@ export default function App() {
       <header>
         <h1>Elevator Simulator</h1>
         <p className="subtitle">
-          Call the elevator to any floor. It checks its queue every{' '}
+          Call the elevator by clicking a floor or using the call panel. It checks its queue every{' '}
           {TICK_MS / 1000} seconds and travels at {speed} floor
           {speed === 1 ? '' : 's'} per second.
         </p>
@@ -120,13 +120,17 @@ export default function App() {
         <section className="building" aria-label="Building">
           <div className="shaft" style={{ height: floorCount * floorHeight }}>
             {floors.map((f) => (
-              <div
+              <button
                 key={f}
+                type="button"
                 className={`floor ${queue.includes(f) ? 'queued' : ''}`}
                 style={{ height: floorHeight }}
+                onClick={() => requestFloor(f)}
+                aria-label={`Call elevator to floor ${f}`}
+                title={`Call elevator to floor ${f}`}
               >
                 <span className="floor-label">{f}</span>
-              </div>
+              </button>
             ))}
             <div
               className={`car ${moving ? 'moving' : ''}`}
