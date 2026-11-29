@@ -162,6 +162,22 @@ h2 {
   pointer-events: none;
 }
 
+/* Below this width the controls wrap under the building (16px padding x2 +
+   160px shaft + 24px gap + 320px controls), so let the shaft use the row */
+@media (max-width: 535px) {
+  .building {
+    flex-basis: 100%;
+  }
+
+  .shaft {
+    width: 100%;
+  }
+
+  .car {
+    left: calc(50% - 35px);
+  }
+}
+
 .car.moving {
   background: var(--state-moving);
   color: var(--on-state-moving);
@@ -241,7 +257,10 @@ h2 {
 
 .keypad {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  /* fit as many 64px keys per row as the card allows, spread across its
+     width, instead of 5 columns that grow into huge circles */
+  grid-template-columns: repeat(auto-fill, 64px);
+  justify-content: space-between;
   gap: 8px;
   margin-bottom: 12px;
 }
