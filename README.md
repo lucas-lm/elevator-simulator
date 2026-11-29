@@ -1,6 +1,11 @@
-# Elevator Simulator
+<h1>
+  <img src="public/favicon.svg" alt="" width="40" height="40" align="top" />
+  Elevator Simulator
+</h1>
 
 A small elevator simulator built with React, TypeScript and Vite. You call the elevator to a floor and watch it work through its queue of requested floors.
+
+**[Try it live](https://lucas-lm.github.io/elevator-simulator/)**
 
 ## Getting started
 
