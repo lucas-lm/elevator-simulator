@@ -1,29 +1,48 @@
 :root {
-  --bg: #f4f5f7;
+  --bg: #eceef0;
   --card: #ffffff;
-  --text: #1d2330;
-  --muted: #6b7280;
-  --border: #e2e5ea;
-  --accent: #2563eb;
-  --accent-soft: #dbe6fd;
-  --warn: #d97706;
-  --ok: #059669;
-  --shaft: #e9ecf1;
+  --text: #1b1f24;
+  --muted: #5b6472;
+  --border: #d6dadf;
+  --accent: #1f2328;
+  --accent-soft: #fbe4e2;
+  --on-accent: #ff5a4f;
+  --shaft: #dfe2e6;
+  --floor-line: #c3c8ce;
+  /* elevator states: base colour, text on it, text on its 15% tint */
+  --state-idle: #059669;
+  --state-idle-text: #047857;
+  --state-moving: #b45309;
+  --state-moving-text: #92400e;
+  --on-state-moving: #ffffff;
+  --car-shadow: rgb(0 0 0 / 0.2);
+  --door-line: rgb(255 255 255 / 0.4);
   --floor-height: 56px;
+  --font-digits: 'Chakra Petch', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1217;
-    --card: #181c23;
-    --text: #e6e8ec;
+    --bg: #0e1012;
+    --card: #171a1e;
+    --text: #e6e8eb;
     --muted: #8b93a1;
-    --border: #2a303a;
-    --accent: #5b8cff;
-    --accent-soft: #1f2d4d;
+    --border: #2a2f36;
+    --accent: #d5d9de;
+    --accent-soft: #3a1c1a;
+    --on-accent: #9b1c13;
     --shaft: #1f242c;
+    --floor-line: #363d49;
+    --state-idle: #34d399;
+    --state-idle-text: #34d399;
+    --state-moving: #fbbf24;
+    --state-moving-text: #fbbf24;
+    --on-state-moving: #0f1217;
+    --car-shadow: rgb(0 0 0 / 0.5);
+    --door-line: rgb(15 18 23 / 0.35);
     color-scheme: dark;
   }
 }
@@ -90,7 +109,7 @@ h2 {
   margin: 0;
   padding: 0 0 0 10px;
   border: none;
-  border-bottom: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--floor-line);
   border-radius: 0;
   background: transparent;
   text-align: left;
@@ -118,6 +137,8 @@ h2 {
 }
 
 .floor-label {
+  font-family: var(--font-digits);
+  font-weight: 600;
   font-size: 0.8rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -129,30 +150,32 @@ h2 {
   left: 50px;
   width: 70px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   /* duration is set inline from the elevator's travelDuration */
   transition: transform 0ms linear;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+  box-shadow: 0 2px 6px var(--car-shadow);
   /* let clicks fall through to the floor underneath */
   pointer-events: none;
 }
 
 .car.moving {
-  background: var(--warn);
+  background: var(--state-moving);
+  color: var(--on-state-moving);
 }
 
 .doors {
   position: absolute;
   inset: 6px 50%;
-  border-left: 1px solid rgb(255 255 255 / 0.4);
+  border-left: 1px solid var(--door-line);
 }
 
 .car-floor {
   position: relative;
+  font-family: var(--font-digits);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -193,6 +216,7 @@ h2 {
 }
 
 .value {
+  font-family: var(--font-digits);
   font-size: 1.4rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -206,13 +230,13 @@ h2 {
 }
 
 .badge.idle {
-  background: color-mix(in srgb, var(--ok) 15%, transparent);
-  color: var(--ok);
+  background: color-mix(in srgb, var(--state-idle) 15%, transparent);
+  color: var(--state-idle-text);
 }
 
 .badge.moving {
-  background: color-mix(in srgb, var(--warn) 15%, transparent);
-  color: var(--warn);
+  background: color-mix(in srgb, var(--state-moving) 15%, transparent);
+  color: var(--state-moving-text);
 }
 
 .keypad {
@@ -237,6 +261,7 @@ button:hover {
 }
 
 .key {
+  font-family: var(--font-digits);
   aspect-ratio: 1;
   border-radius: 50%;
   font-weight: 600;
@@ -246,11 +271,11 @@ button:hover {
 .key.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .key.here {
-  outline: 2px solid var(--ok);
+  outline: 2px solid var(--state-idle);
   outline-offset: 2px;
 }
 
@@ -314,6 +339,7 @@ button:hover {
 }
 
 .queue li {
+  font-family: var(--font-digits);
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
@@ -350,7 +376,8 @@ button:hover {
   margin: 0;
   max-height: 200px;
   overflow-y: auto;
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
 }
 
 .log li {
