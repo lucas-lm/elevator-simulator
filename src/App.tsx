@@ -102,6 +102,9 @@ export default function App() {
   // lasting exactly travelDuration animate it there, so it arrives in sync
   // with the core's arrival timer.
   const displayFloor = moving && nextFloor !== null ? nextFloor : floor
+  const direction: Direction | null =
+    moving && nextFloor !== null ? (nextFloor > floor ? 'up' : 'down') : null
+  useLiveFavicon(direction)
   const carOffset = displayFloor * floorHeight
   const carTransition = moving ? `${travelDuration}ms` : '0ms'
 
@@ -151,9 +154,7 @@ export default function App() {
             >
               <span className="doors" />
               <span className="car-floor">
-                {moving && nextFloor !== null && (
-                  <DirectionArrow direction={nextFloor > floor ? 'up' : 'down'} />
-                )}
+                {direction && <DirectionArrow direction={direction} />}
                 {moving ? nextFloor : floor}
               </span>
             </div>
@@ -317,8 +318,36 @@ export default function App() {
   )
 }
 
+type Direction = 'up' | 'down'
+
+const FAVICON_LIT = '#ff5a4f'
+const FAVICON_DIM = '#4a5059'
+
+// Light up the favicon's arrow for the direction of travel, so the elevator
+// can be followed from another tab. Idle shows the normal icon (both lit).
+function useLiveFavicon(direction: Direction | null) {
+  useEffect(() => {
+    const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
+    if (!link || direction === null) return
+
+    const up = direction === 'up' ? FAVICON_LIT : FAVICON_DIM
+    const down = direction === 'down' ? FAVICON_LIT : FAVICON_DIM
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
+      `<rect width="32" height="32" rx="7" fill="#1f2328"/>` +
+      `<path d="M16 5.5 23 13.5H9Z" fill="${up}"/>` +
+      `<path d="M16 26.5 23 18.5H9Z" fill="${down}"/></svg>`
+
+    const original = link.href
+    link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`
+    return () => {
+      link.href = original
+    }
+  }, [direction])
+}
+
 // Same triangle as the favicon's call arrows, drawn in the text colour
-function DirectionArrow({ direction }: { direction: 'up' | 'down' }) {
+function DirectionArrow({ direction }: { direction: Direction }) {
   return (
     <svg
       className="direction"
