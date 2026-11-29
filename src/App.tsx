@@ -108,7 +108,16 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>Elevator Simulator</h1>
+        <h1>
+          <img
+            className="logo"
+            src={`${import.meta.env.BASE_URL}favicon.svg`}
+            alt=""
+            width={32}
+            height={32}
+          />
+          Elevator Simulator
+        </h1>
         <p className="subtitle">
           Call the elevator by clicking a floor or using the call panel. It checks its queue every{' '}
           {TICK_MS / 1000} seconds and travels at {speed} floor
@@ -141,7 +150,12 @@ export default function App() {
               }}
             >
               <span className="doors" />
-              <span className="car-floor">{moving ? `→${nextFloor}` : floor}</span>
+              <span className="car-floor">
+                {moving && nextFloor !== null && (
+                  <DirectionArrow direction={nextFloor > floor ? 'up' : 'down'} />
+                )}
+                {moving ? nextFloor : floor}
+              </span>
             </div>
           </div>
         </section>
@@ -300,5 +314,19 @@ export default function App() {
         </section>
       </main>
     </div>
+  )
+}
+
+// Same triangle as the favicon's call arrows, drawn in the text colour
+function DirectionArrow({ direction }: { direction: 'up' | 'down' }) {
+  return (
+    <svg
+      className="direction"
+      viewBox="0 0 14 8"
+      role="img"
+      aria-label={direction === 'up' ? 'Going up to' : 'Going down to'}
+    >
+      <path d={direction === 'up' ? 'M7 0 14 8H0Z' : 'M7 8 14 0H0Z'} fill="currentColor" />
+    </svg>
   )
 }
